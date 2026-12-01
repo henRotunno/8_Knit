@@ -1,26 +1,226 @@
-<h1>Cybersecurity Dashboard</h1>
+{% extends "base.html" %}
 
-<h3>Total Users: {{ total_users }}</h3>
-<h3>Active Users: {{ active_users }}</h3>
-<h3>Successful Logins: {{ successful_logins }}</h3>
-<h3>Failed Logins: {{ failed_logins }}</h3>
+{% block title %}
+    Admin Security, System &amp; User Dashboard
+{% endblock %}
 
-<h2>Recent Security Events</h2>
+{% block content %}
+<div style="max-width: 1200px; margin: 24px auto; padding: 0 16px;">
 
-<table>
-    <tr>
-        <th>Username</th>
-        <th>Event</th>
-        <th>IP Address</th>
-        <th>Timestamp</th>
-    </tr>
+    <!-- Top Row: Cybersecurity (Left) + System Performance (Right) -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 24px; align-items: start; margin-bottom: 24px;">
 
-    {% for event in recent_events %}
-    <tr>
-        <td>{{ event.username }}</td>
-        <td>{{ event.get_event_type_display }}</td>
-        <td>{{ event.ip_address }}</td>
-        <td>{{ event.timestamp }}</td>
-    </tr>
-    {% endfor %}
-</table>
+        <!-- Left Column: Cybersecurity Widget -->
+        <section aria-labelledby="cybersecurity-title" style="padding: 20px; border: 1px solid #e0e0e0; border-radius: 10px; background: #ffffff;">
+            <h1 id="cybersecurity-title" style="margin-top: 0; font-size: 24px;">Cybersecurity Dashboard</h1>
+
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px;">
+                <div style="padding: 12px; border: 1px solid #e0e0e0; border-radius: 8px; background: #f8f9fa; text-align: center;">
+                    <div style="font-size: 12px; color: #555;">Total Users</div>
+                    <div style="font-size: 20px; font-weight: bold; margin-top: 4px;">{{ total_users }}</div>
+                </div>
+                <div style="padding: 12px; border: 1px solid #e0e0e0; border-radius: 8px; background: #f8f9fa; text-align: center;">
+                    <div style="font-size: 12px; color: #555;">Active Users</div>
+                    <div style="font-size: 20px; font-weight: bold; margin-top: 4px;">{{ active_users }}</div>
+                </div>
+                <div style="padding: 12px; border: 1px solid #e0e0e0; border-radius: 8px; background: #f8f9fa; text-align: center;">
+                    <div style="font-size: 12px; color: #555;">Successful Logins</div>
+                    <div style="font-size: 20px; font-weight: bold; margin-top: 4px; color: #137333;">{{ successful_logins }}</div>
+                </div>
+                <div style="padding: 12px; border: 1px solid #e0e0e0; border-radius: 8px; background: #f8f9fa; text-align: center;">
+                    <div style="font-size: 12px; color: #555;">Failed Logins</div>
+                    <div style="font-size: 20px; font-weight: bold; margin-top: 4px; color: #c5221f;">{{ failed_logins }}</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Column: System Performance (Server Status) Widget -->
+        <section aria-labelledby="system-performance-title" style="padding: 20px; border: 1px solid #e0e0e0; border-radius: 10px; background: #ffffff;">
+            <h2 id="system-performance-title" style="margin-top: 0; font-size: 24px;">System Performance: Server Status</h2>
+            <p id="server-status-message" role="status" style="margin: 8px 0;">Loading server metrics...</p>
+
+            <!-- Summary Metric Cards -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 10px; margin: 16px 0 20px 0;">
+                <div style="padding: 10px; border: 1px solid #e0e0e0; border-radius: 8px; background: #f8f9fa; text-align: center;">
+                    <div style="font-size: 11px; color: #555;">Status</div>
+                    <div id="server-health-metric" style="font-size: 16px; font-weight: bold; margin-top: 4px;">--</div>
+                </div>
+                <div style="padding: 10px; border: 1px solid #e0e0e0; border-radius: 8px; background: #f8f9fa; text-align: center;">
+                    <div style="font-size: 11px; color: #555;">CPU</div>
+                    <div id="cpu-metric" style="font-size: 16px; font-weight: bold; margin-top: 4px;">--%</div>
+                </div>
+                <div style="padding: 10px; border: 1px solid #e0e0e0; border-radius: 8px; background: #f8f9fa; text-align: center;">
+                    <div style="font-size: 11px; color: #555;">RAM</div>
+                    <div id="ram-metric" style="font-size: 16px; font-weight: bold; margin-top: 4px;">--%</div>
+                </div>
+                <div style="padding: 10px; border: 1px solid #e0e0e0; border-radius: 8px; background: #f8f9fa; text-align: center;">
+                    <div style="font-size: 11px; color: #555;">Disk</div>
+                    <div id="disk-metric" style="font-size: 16px; font-weight: bold; margin-top: 4px;">--%</div>
+                </div>
+                <div style="padding: 10px; border: 1px solid #e0e0e0; border-radius: 8px; background: #f8f9fa; text-align: center;">
+                    <div style="font-size: 11px; color: #555;">Uptime</div>
+                    <div id="uptime-metric" style="font-size: 16px; font-weight: bold; margin-top: 4px;">--</div>
+                </div>
+            </div>
+
+            <div id="server-status-chart" style="width: 100%;"></div>
+        </section>
+
+    </div>
+
+    <!-- Middle Full-Width Section: User Behavior (Most Favorited Activities) -->
+    <section aria-labelledby="user-behavior-title" style="padding: 20px; border: 1px solid #e0e0e0; border-radius: 10px; background: #ffffff; margin-bottom: 24px;">
+        <h2 id="user-behavior-title" style="margin-top: 0; font-size: 24px;">User Behavior: Most Favorited Activities</h2>
+        <p id="most-favorited-activities-status" role="status">Loading favorite counts...</p>
+        <div id="most-favorited-activities-chart"></div>
+    </section>
+
+    <!-- Bottom Full-Width Section: Recent Security Events Table -->
+    <section aria-labelledby="recent-events-title" style="padding: 20px; border: 1px solid #e0e0e0; border-radius: 10px; background: #ffffff;">
+        <h2 id="recent-events-title" style="margin-top: 0;">Recent Security Events</h2>
+
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+                <tr style="border-bottom: 2px solid #e0e0e0; background: #f8f9fa;">
+                    <th style="padding: 10px;">Username</th>
+                    <th style="padding: 10px;">Event</th>
+                    <th style="padding: 10px;">IP Address</th>
+                    <th style="padding: 10px;">Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for event in recent_events %}
+                <tr style="border-bottom: 1px solid #eeeeee;">
+                    <td style="padding: 10px;">{{ event.username }}</td>
+                    <td style="padding: 10px;">{{ event.get_event_type_display }}</td>
+                    <td style="padding: 10px;">{{ event.ip_address }}</td>
+                    <td style="padding: 10px;">{{ event.timestamp }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" style="padding: 10px; color: #666;">No security events recorded yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+
+<script>
+    // 1. System Performance: Server Status Widget
+    const serverStatusMessage = document.getElementById("server-status-message");
+    fetch("{% url 'server_status_api' %}")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Could not load server metrics.");
+            }
+            return response.json();
+        })
+        .then(data => {
+            const healthEl = document.getElementById("server-health-metric");
+            healthEl.textContent = data.status;
+            healthEl.style.color = data.status === "Healthy" ? "#137333" : "#c5221f";
+
+            document.getElementById("uptime-metric").textContent = data.uptime;
+            document.getElementById("cpu-metric").textContent = data.metrics.find(m => m.resource === "CPU Usage").used_percent + "%";
+            document.getElementById("ram-metric").textContent = data.metrics.find(m => m.resource === "RAM Usage").used_percent + "%";
+            document.getElementById("disk-metric").textContent = data.metrics.find(m => m.resource === "Disk Space").used_percent + "%";
+
+            return vegaEmbed("#server-status-chart", {
+                "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+                "description": "Live server CPU, RAM, and Disk utilization percentages.",
+                "width": "container",
+                "height": {"step": 34},
+                "data": {"values": data.metrics},
+                "mark": {"type": "bar", "cornerRadiusEnd": 4},
+                "encoding": {
+                    "x": {
+                        "field": "used_percent",
+                        "type": "quantitative",
+                        "title": "Utilization (%)",
+                        "scale": {"domain": [0, 100]}
+                    },
+                    "y": {
+                        "field": "resource",
+                        "type": "nominal",
+                        "title": "Resource",
+                        "sort": null
+                    },
+                    "color": {
+                        "field": "used_percent",
+                        "type": "quantitative",
+                        "scale": {"domain": [0, 50, 85], "range": ["#2e7d32", "#f9a825", "#c62828"]},
+                        "legend": null
+                    },
+                    "tooltip": [
+                        {"field": "resource", "type": "nominal", "title": "Resource"},
+                        {"field": "used_percent", "type": "quantitative", "title": "Used (%)"},
+                        {"field": "detail", "type": "nominal", "title": "Details"}
+                    ]
+                }
+            }, {"actions": false}).then(() => {
+                serverStatusMessage.textContent = "";
+            });
+        })
+        .catch(error => {
+            serverStatusMessage.textContent = "Unable to load server metrics. Please try again later.";
+            console.error(error);
+        });
+
+    // 2. User Behavior: Most Favorited Activities Widget
+    const favoritesStatus = document.getElementById("most-favorited-activities-status");
+    fetch("{% url 'most_favorited_activities' %}")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Could not load favorite counts.");
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (!data.some(activity => activity.favorite_count > 0)) {
+                favoritesStatus.textContent = "No activities have been favorited yet.";
+                return;
+            }
+
+            return vegaEmbed("#most-favorited-activities-chart", {
+                "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+                "description": "Activities ranked by the number of users who favorited them.",
+                "width": 500,
+                "height": {"step": 28},
+                "data": {"values": data},
+                "mark": "bar",
+                "encoding": {
+                    "x": {
+                        "field": "favorite_count",
+                        "type": "quantitative",
+                        "title": "Favorites",
+                        "scale": {"zero": true},
+                        "axis": {"tickMinStep": 1, "format": "d"}
+                    },
+                    "y": {
+                        "field": "activity_name",
+                        "type": "nominal",
+                        "title": "Activity",
+                        "sort": null,
+                        "axis": {"labelLimit": 300}
+                    },
+                    "tooltip": [
+                        {"field": "activity_name", "type": "nominal", "title": "Activity"},
+                        {"field": "favorite_count", "type": "quantitative", "title": "Favorites", "format": "d"}
+                    ]
+                }
+            }).then(() => {
+                favoritesStatus.textContent = "";
+            });
+        })
+        .catch(error => {
+            favoritesStatus.textContent = "Unable to load favorite counts. Please try again later.";
+            console.error(error);
+        });
+</script>
+{% endblock %}

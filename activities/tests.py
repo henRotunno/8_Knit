@@ -130,12 +130,22 @@ class MostFavoritedActivitiesTests(TestCase):
         ])
 
     def test_dashboard_keeps_existing_charts_and_adds_favorites_widget(self):
-        response = self.client.get(reverse("vega-charts"))
+        vega_response = self.client.get(reverse("vega-charts"))
 
-        self.assertTemplateUsed(response, "vega_charts.html")
-        self.assertContains(response, 'id="activity-category-chart"')
-        self.assertContains(response, 'id="user-friends-chart"')
-        self.assertContains(response, 'id="most-favorited-activities-chart"')
-        self.assertContains(response, "User Behavior")
-        self.assertContains(response, "Most Favorited Activities")
-        self.assertContains(response, self.url)
+        self.assertTemplateUsed(vega_response, "vega_charts.html")
+        self.assertContains(vega_response, 'id="activity-category-chart"')
+        self.assertContains(vega_response, 'id="user-friends-chart"')
+
+        superuser = get_user_model().objects.create_superuser(
+            username="admin_test",
+            email="admin@example.com",
+            password="password123",
+        )
+        self.client.force_login(superuser)
+        security_response = self.client.get(reverse("security_dashboard"))
+
+        self.assertTemplateUsed(security_response, "activities/security_dashboard.html")
+        self.assertContains(security_response, 'id="most-favorited-activities-chart"')
+        self.assertContains(security_response, "User Behavior")
+        self.assertContains(security_response, "Most Favorited Activities")
+        self.assertContains(security_response, self.url)
