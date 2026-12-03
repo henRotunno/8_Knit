@@ -43,3 +43,18 @@ class ActivityPromptForm(forms.Form):
         }),
         error_messages={"required": "Please describe the activity you’re looking for."},
     )
+
+
+from django import forms
+from .models import Profile
+
+class ProfileForm(forms.ModelForm):
+    class Meta:
+        model = Profile
+        fields = ["profile_picture", "age", "location", "outward_message", "fun_fact"]
+        widgets = {
+            "profile_picture": forms.FileInput(attrs={"accept": "image/*"}),
+        }
+        help_texts = {
+            "outward_message": "Your message to the people that view your account!",
+        }

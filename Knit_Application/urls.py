@@ -31,6 +31,8 @@ from django.views.generic import TemplateView
 from django.views.generic import RedirectView
 from django.templatetags.static import static
 from django.contrib.auth.views import LoginView, LogoutView
+from django.conf import settings
+from django.conf.urls.static import static as media_static
 
 
 
@@ -125,9 +127,12 @@ path("api/performance/", views.activity_performance_stats, name="activity_perfor
 
     path("api/server-status/", views.server_status_api, name="server_status_api"),
 
-    path('security/', views.security_dashboard, name='security_dashboard')
+    path('security/', views.security_dashboard, name='security_dashboard'),
+
+    path("profile/", views.ProfileView.as_view(), name="profile"),
 
 ]
+urlpatterns += media_static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 
 

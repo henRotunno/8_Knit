@@ -1,17 +1,222 @@
+
 {% extends "base.html" %}
 
+
+
+
 {% block content %}
-    <h1 style="text-align: center;">Knit</h1>
+<style>
 
-    <h4 style="text-align: center; padding-bottom:60px;">
-        Unravel Your Weekend!
-    </h4>
+body {
+    background: #F7F6FF;
+    color: #1F1D3D;
+}
 
-    <h5 style="text-align:center;">
+    .fx-aurora {
+        --ink-2: #5E5DF0;
+        --ink-3: #E05DB5;
+        font: 600 30px/1.3 "JetBrains Mono", monospace;
+        letter-spacing: .06em;
+        text-align: center;
+        padding-bottom: 60px;
+        background: linear-gradient(115deg, var(--ink-2), var(--ink-3), var(--ink-2), var(--ink-3), var(--ink-2)) 0 0 / 300% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: fx-aurora 7s linear infinite;
+    }
+    @keyframes fx-aurora {
+        0%   { background-position: 0% 50%;   filter: hue-rotate(0deg); }
+        100% { background-position: 150% 50%; filter: hue-rotate(360deg); }
+    }
+
+    .fx-fold {
+        --ink: #5E5DF0;
+        --ink-2: #FF4FD8;
+        --ink-3: #4FF8FF;
+        font: 600 32px/1.1 "JetBrains Mono", monospace;
+        letter-spacing: .1em;
+        color: var(--ink);
+        display: flex;
+        justify-content: center;
+        perspective: 640px;
+    }
+    .fx-fold b {
+        font-weight: inherit;
+        display: inline-block;
+        transform-origin: left center;
+        backface-visibility: hidden;
+        animation: fx-fold 5.0s cubic-bezier(.4, 0, .2, 1) infinite;
+        animation-delay: calc(var(--i) * .11s);
+    }
+    @keyframes fx-fold {
+        0%, 8% {
+            transform: rotateY(-92deg);
+            opacity: 0;
+        }
+        22% {
+            transform: rotateY(8deg) translateZ(6px);
+            opacity: 1;
+            text-shadow: 4px 0 10px color-mix(in srgb, var(--ink-2) 35%, transparent);
+        }
+        30%, 58% {
+            transform: rotateY(0deg);
+            opacity: 1;
+            color: var(--ink);
+            text-shadow: none;
+        }
+        72% {
+            transform: rotateY(-12deg) translateZ(4px);
+            opacity: 1;
+            color: var(--ink-3);
+            text-shadow: -3px 0 8px color-mix(in srgb, var(--ink-3) 30%, transparent);
+        }
+        86%, 100% {
+            transform: rotateY(92deg);
+            opacity: 0;
+        }
+    }
+
+    .hero {
+    margin: 0;
+    padding: 0;
+}
+
+.hero .fx-fold {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+}
+
+.hero .subtitle {
+    margin-top: -80px !important;
+    margin-bottom: 32px !important;
+}
+.hero .fx-fold {
+    --ink: #5E5DF0;
+    --ink-2: #E05DB5;
+    --ink-3: #E05DB5;
+}
+
+
+.button-85 {
+  padding: 0.6em 2em;
+  border: none;
+  outline: none;
+  color: rgb(255, 255, 255);
+  background: #111;
+  cursor: pointer;
+  position: relative;
+  z-index: 0;
+  border-radius: 10px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.button-85:before {
+  content: "";
+  background: linear-gradient(
+    45deg,
+    #ff0000,
+    #ff7300,
+    #fffb00,
+    #48ff00,
+    #00ffd5,
+    #002bff,
+    #7a00ff,
+    #ff00c8,
+    #ff0000
+  );
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  background-size: 400%;
+  z-index: -1;
+  filter: blur(5px);
+  -webkit-filter: blur(5px);
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  animation: glowing-button-85 20s linear infinite;
+  transition: opacity 0.3s ease-in-out;
+  border-radius: 10px;
+}
+
+@keyframes glowing-button-85 {
+  0% {
+    background-position: 0 0;
+  }
+  50% {
+    background-position: 400% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+.button-85:after {
+  z-index: -1;
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #222;
+  left: 0;
+  top: 0;
+  border-radius: 10px;
+}
+
+a.button-85 {
+    display: inline-block;
+    text-decoration: none;
+}
+
+a.button-85:link,
+a.button-85:visited,
+a.button-85:hover,
+a.button-85:active {
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.greeting {
+    padding-top: 30px;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: #1F1D3D;
+    text-align: center;
+    margin: 8px 0 24px;
+}
+
+.greeting a {
+    color: #5E5DF0;
+    font-weight: 700;
+}
+
+h3 {
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+
+</style>
+
+    <div class="hero">
+<h4 class="fx-aurora">Knit</h4>
+
+    <h4 class="fx-fold subtitle" aria-label="Unravel Your Weekend!">
+    <b style="--i:0">U</b><b style="--i:1">n</b><b style="--i:2">r</b><b style="--i:3">a</b><b style="--i:4">v</b><b style="--i:5">e</b><b style="--i:6">l</b><b style="--i:7">&nbsp;</b>
+    <b style="--i:8">Y</b><b style="--i:9">o</b><b style="--i:10">u</b><b style="--i:11">r</b><b style="--i:12">&nbsp;</b>
+    <b style="--i:13">W</b><b style="--i:14">e</b><b style="--i:15">e</b><b style="--i:16">k</b><b style="--i:17">e</b><b style="--i:18">n</b><b style="--i:19">d</b><b style="--i:20">!</b>
+</h4>
+    </div>
+
+
+    <h5 class="greeting">
         {% if user.is_authenticated %}
-            Hello, {{ user.first_name|default:user.username }}, what are you feeling right now?
+            Hello, {{ user.first_name|default:user.username }}, what are you in the mood for today?
         {% else %}
-            Hello! <a href="{% url 'login' %}">Log in</a> or <a href="{% url 'signup_urlpattern' %}">sign up</a> to get started.
+            Hello! <a href="{% url 'account_login' %}">Log in</a> or <a href="{% url 'signup_urlpattern' %}">sign up</a> to get started.
         {% endif %}
     </h5>
 
@@ -24,25 +229,26 @@
             <ul style="list-style: none; padding: 0;">
               {% for activity in favs|slice:":3" %}
                 <li style="padding: 6px 0;">
-                  <a href="/activities/{{ activity.pk }}/">{{ activity.activity_name }}</a>
+                  <a class="button-85" href="/activities/{{ activity.pk }}/">{{ activity.activity_name }}</a>
                 </li>
               {% endfor %}
             </ul>
 
             {% if favs|length > 3 %}
               <details>
-                <summary style="cursor: pointer; color: #e84a27; font-weight: bold;">
+                <summary style="cursor: pointer; color: #5E5DF0; font-weight: bold;">
                   Show {{ favs|length|add:"-3" }} more
                 </summary>
                 <ul style="list-style: none; padding: 0;">
                   {% for activity in favs|slice:"3:" %}
                     <li style="padding: 6px 0;">
-                      <a href="/activities/{{ activity.pk }}/">{{ activity.activity_name }}</a>
+                      <a class="button-85" href="/activities/{{ activity.pk }}/">{{ activity.activity_name }}</a>
                     </li>
                   {% endfor %}
                 </ul>
               </details>
             {% endif %}
+
           {% else %}
             <p>No favorites yet. Tap the "☆" on an activity to add one!</p>
           {% endif %}

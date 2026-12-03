@@ -9,18 +9,20 @@ from django.http import HttpResponse
 import requests
 import csv
 from datetime import datetime
+
+from django.urls import reverse_lazy
 from django.utils import timezone
 from django.contrib.auth.decorators import login_required
 
 from django.contrib.auth.mixins import LoginRequiredMixin
-from activities.models import Friends, Notifications, Recommendations, Activities, ActivityPerformance
+from activities.models import Friends, Notifications, Recommendations, Activities, ActivityPerformance, Profile
 from django.shortcuts import get_object_or_404, render, redirect
 from django.views import View
-from django.views.generic import ListView
+from django.views.generic import ListView, TemplateView, UpdateView
 from django.http import HttpResponse, JsonResponse
 from django.template import loader
 
-from .forms import ActivityPromptForm
+from .forms import ActivityPromptForm, ProfileForm
 from .local_llm import (
     RecommendationUnavailable,
     recommend_activities,
@@ -390,8 +392,27 @@ class ActivityDetail(LoginRequiredMixin, DetailView):
 
 
 class FriendDetail(LoginRequiredMixin, DetailView):
-   model = Friends
-   template_name = "friend_detail.html"
+    model = Friends
+    template_name = "friend_detail.html"
+    context_object_name = "friendship"
+
+    def get_queryset(self):
+        return Friends.objects.filter(user_id__account=self.request.user)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        account = self.object.friend.account
+        context["profile"] = Profile.objects.filter(user=account).first() if account else None
+        return context
+
+class ProfileView(LoginRequiredMixin, UpdateView):
+    form_class = ProfileForm
+    template_name = "profile.html"
+    success_url = reverse_lazy("profile")
+
+    def get_object(self, queryset=None):
+        profile, _ = Profile.objects.get_or_create(user=self.request.user)
+        return profile
 
 
 class NotificationDetail(LoginRequiredMixin, DetailView):

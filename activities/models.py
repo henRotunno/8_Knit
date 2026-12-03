@@ -14,7 +14,19 @@ class User(models.Model):
     username = models.CharField(max_length=14)
     email = models.EmailField(max_length=50, unique=True)
     password = models.CharField(max_length=16)
+    account = models.OneToOneField(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL,
+        null=True, blank=True, related_name="knit_user",
+    )
 
+
+class Profile(models.Model):
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    profile_picture = models.ImageField(upload_to="pfps/", blank=True, null=True)
+    age = models.PositiveIntegerField(blank=True, null=True)
+    location = models.CharField(max_length=100, blank=True)
+    outward_message = models.CharField(max_length=70, blank=True)
+    fun_fact = models.CharField(max_length=50, blank=True)
 
 
 """"
