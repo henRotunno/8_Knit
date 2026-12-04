@@ -387,8 +387,15 @@ from django.views.generic import DetailView
 # ================================================================================================
 
 class ActivityDetail(LoginRequiredMixin, DetailView):
-   model = Activities
-   template_name = "activity_detail.html"
+    model = Activities
+    template_name = "activity_detail.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["friendships"] = Friends.objects.filter(
+            user_id__account=self.request.user
+        ).select_related("friend")
+        return context
 
 
 class FriendDetail(LoginRequiredMixin, DetailView):
