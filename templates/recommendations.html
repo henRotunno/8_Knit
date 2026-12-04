@@ -9,14 +9,245 @@
 <!-- Block: Content -->
 
 {% block content %}
-  <div class="container text-center mt-3">
 
-    <h2 class="mb-3">Recommendations</h2>
-    <h2 class="mb-3">Find an activity</h2>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+
+      * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #0b0b2b, #1b2735 70%, #090a0f);
+  overflow: hidden;
+}
+
+.stars {
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  background: white;
+  box-shadow: 2vw 5vh 2px white, 10vw 8vh 2px white, 15vw 15vh 1px white,
+    22vw 22vh 1px white, 28vw 12vh 2px white, 32vw 32vh 1px white,
+    38vw 18vh 2px white, 42vw 35vh 1px white, 48vw 25vh 2px white,
+    53vw 42vh 1px white, 58vw 15vh 2px white, 63vw 38vh 1px white,
+    68vw 28vh 2px white, 73vw 45vh 1px white, 78vw 32vh 2px white,
+    83vw 48vh 1px white, 88vw 20vh 2px white, 93vw 52vh 1px white,
+    98vw 35vh 2px white, 5vw 60vh 1px white, 12vw 65vh 2px white,
+    18vw 72vh 1px white, 25vw 78vh 2px white, 30vw 85vh 1px white,
+    35vw 68vh 2px white, 40vw 82vh 1px white, 45vw 92vh 2px white,
+    50vw 75vh 1px white, 55vw 88vh 2px white, 60vw 95vh 1px white,
+    65vw 72vh 2px white, 70vw 85vh 1px white, 75vw 78vh 2px white,
+    80vw 92vh 1px white, 85vw 82vh 2px white, 90vw 88vh 1px white,
+    95vw 75vh 2px white;
+  animation: twinkle 8s infinite linear;
+}
+
+.shooting-star {
+  position: absolute;
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, white, transparent);
+  animation: shoot 3s infinite ease-in;
+}
+
+.shooting-star:nth-child(1) {
+  top: 20%;
+  left: -100px;
+  animation-delay: 0s;
+}
+
+.shooting-star:nth-child(2) {
+  top: 35%;
+  left: -100px;
+  animation-delay: 1s;
+}
+
+.shooting-star:nth-child(3) {
+  top: 50%;
+  left: -100px;
+  animation-delay: 2s;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes shoot {
+  0% {
+    transform: translateX(0) translateY(0) rotate(25deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(120vw) translateY(50vh) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+/* Additional twinkling stars with different animation timing */
+.stars::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  background: white;
+  box-shadow: 8vw 12vh 2px white, 16vw 18vh 1px white, 24vw 25vh 2px white,
+    33vw 15vh 1px white, 41vw 28vh 2px white, 49vw 35vh 1px white,
+    57vw 22vh 2px white, 65vw 42vh 1px white, 73vw 28vh 2px white,
+    81vw 48vh 1px white, 89vw 32vh 2px white, 97vw 45vh 1px white,
+    3vw 68vh 2px white, 11vw 75vh 1px white, 19vw 82vh 2px white,
+    27vw 88vh 1px white, 35vw 72vh 2px white, 43vw 85vh 1px white,
+    51vw 92vh 2px white, 59vw 78vh 1px white;
+  animation: twinkle 6s infinite linear reverse;
+}
+
+
+
+
+     .fx-aurora {
+        --ink-2: #5E5DF0;
+        --ink-3: #E05DB5;
+        font: 600 30px/1.3 "JetBrains Mono", monospace;
+        letter-spacing: .06em;
+        text-align: center;
+        padding-bottom: 60px;
+        background: linear-gradient(115deg, var(--ink-2), var(--ink-3), var(--ink-2), var(--ink-3), var(--ink-2)) 0 0 / 300% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: fx-aurora 7s linear infinite;
+    }
+    @keyframes fx-aurora {
+        0%   { background-position: 0% 50%;   filter: hue-rotate(0deg); }
+        100% { background-position: 150% 50%; filter: hue-rotate(360deg); }
+    }
+
+    .aurora-normal {
+        --ink-2: #5E5DF0;
+        --ink-3: #E05DB5;
+        font: 600 24px/1.3 "JetBrains Mono", monospace;
+        letter-spacing: .06em;
+        text-align: center;
+        padding-bottom: 60px;
+        background: linear-gradient(115deg, var(--ink-2), var(--ink-3), var(--ink-2), var(--ink-3), var(--ink-2)) 0 0 / 300% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: fx-aurora 7s linear infinite;
+    }
+
+    .white{
+        color:white;
+        text-align:center;
+    }
+
+    .output {
+        color:white;
+        text-align: center;
+        padding-top: 60px;
+    }
+
+    .pill, #type, #participants {
+    font: 600 15px Arial, sans-serif;
+    color: white;
+    background-color: #5E5DF0;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 24px;
+    box-shadow: 0 8px 18px -6px #5E5DF0;
+    cursor: pointer;
+    transition: transform .2s, background-color .2s;
+}
+
+#type, #participants {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 42px;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='white' stroke-width='2' d='m3 6 5 5 5-5'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 14px;
+}
+
+.pill:hover, #type:hover, #participants:hover {
+    background-color: #E05DB5;
+    transform: translateY(-2px);
+}
+
+.output .d-flex {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+#results {
+    list-style: none;
+    line-height: 1.8;
+}
+
+.white h2, #status, #results, .pill, #type, #participants {
+    font-family: 'Poppins', sans-serif;
+}
+
+#status {
+    font-weight: 600;
+    color: #c9c8ff;
+    margin: 20px 0 12px;
+}
+
+#output {
+    font-size: 17px;
+    line-height: 2;
+}
+
+
+
+    </style>
+
+<h2 class="fx-aurora">
+Bulletin of Inspiration
+</h2>
+
+    <div class="sky" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    </div>
+
+
+    <div class="white">
+
+    <h2 style="text-align: center;">
+        Need help finding something fun to do? Consult the <span class="aurora-normal">Bulletin of Inspiration</span> for some fun ideas!
+    </h2>
+    </div>
+
 
     <!-- Controls -->
+    <div class="output">
+
     <div class="d-flex justify-content-center align-items-center gap-2 flex-wrap mb-3">
-      <select id="type" class="form-select w-auto">
+      <select id="type" class="pill">
         <option>education</option><option>recreational</option><option>social</option>
         <option>diy</option><option>charity</option><option>cooking</option>
         <option>relaxation</option><option>music</option><option>busywork</option>
@@ -30,220 +261,19 @@
         <option value="4">4 people</option>
       </select>
 
-      <button id="search" class="btn btn-primary">Search</button>
+        <button type="button" id="rec-search" class="btn btn-primary">Search</button>
+
+
+
     </div>
 
     <p id="status"></p>
     <ul id="results" class="list-unstyled"></ul>
-
-  </div>
-
-<<<<<<< HEAD
-
-<div class="container mt-4">
-    <div class="row g-4">
-
-        <!-- LEFT: Activity Search -->
-        <div class="col-lg-6">
-            <h2 class="text-center">Find an activity</h2>
-
-            <div class="d-flex gap-2 justify-content-center mt-3 flex-wrap">
-                <select id="type" class="form-select w-auto">
-                    <option>education</option>
-                    <option>recreational</option>
-                    <option>social</option>
-                    <option>diy</option>
-                    <option>charity</option>
-                    <option>cooking</option>
-                    <option>relaxation</option>
-                    <option>music</option>
-                    <option>busywork</option>
-                </select>
-
-                <select id="participants" class="form-select w-auto">
-                    <option value="">Any number of people</option>
-                    <option value="1">Just me</option>
-                    <option value="2">2 people</option>
-                    <option value="3">3 people</option>
-                    <option value="4">4 people</option>
-                </select>
-
-                <button id="search" class="btn"
-                        style="background-color:#FF552E; color:white;">
-                    Search
-                </button>
-            </div>
-
-            <p id="status" class="mt-3"></p>
-            <ul id="results"></ul>
-        </div>
-
-        <!-- RIGHT: System Performance -->
-        <div class="col-lg-6">
-            <h3 class="text-center" style="color:#13294B;">
-                System Performance
-            </h3>
-
-            <!-- Keep your existing six performance cards here -->
-        </div>
-
     </div>
-</div>
 
 
-<!-- System Performance Widget -->
-<div class="container mt-5 mb-4">
-
-    <p class="text-center text-muted">
-        Activity Recommendation Response Statistics
-    </p>
-
-    <div class="row g-3 mt-2">
-
-<!-- Average Response Time -->
-<div class="col-md-4">
-    <div class="card text-center h-100"
-         style="border-top: 4px solid #FF552E;">
-        <div class="card-body">
-            <h5 style="color: #13294B;">
-                Average Response
-            </h5>
-            <h3 id="average-response">
-                {% if system_performance.average_response != None %}
-                    {{ system_performance.average_response }} ms
-                {% else %}
-                    --
-                {% endif %}
-            </h3>
-        </div>
-    </div>
-</div>
-
-<!-- Fastest Response -->
-<div class="col-md-4">
-    <div class="card text-center h-100"
-         style="border-top: 4px solid #FF552E;">
-        <div class="card-body">
-            <h5 style="color: #13294B;">
-                Fastest Response
-            </h5>
-            <h3 id="fastest-response">
-                {% if system_performance.fastest_response != None %}
-                    {{ system_performance.fastest_response }} ms
-                {% else %}
-                    --
-                {% endif %}
-            </h3>
-        </div>
-    </div>
-</div>
-
-<!-- Slowest Response -->
-<div class="col-md-4">
-    <div class="card text-center h-100"
-         style="border-top: 4px solid #FF552E;">
-        <div class="card-body">
-            <h5 style="color: #13294B;">
-                Slowest Response
-            </h5>
-            <h3 id="slowest-response">
-                {% if system_performance.slowest_response != None %}
-                    {{ system_performance.slowest_response }} ms
-                {% else %}
-                    --
-                {% endif %}
-            </h3>
-        </div>
-    </div>
-</div>
-
-<!-- Total Requests -->
-<div class="col-md-4">
-    <div class="card text-center h-100"
-         style="border-top: 4px solid #13294B;">
-        <div class="card-body">
-            <h5 style="color: #13294B;">
-                Total Requests
-            </h5>
-            <h3 id="total-requests">
-                {{ system_performance.total_requests }}
-            </h3>
-        </div>
-    </div>
-</div>
-
-<!-- Successful Requests -->
-<div class="col-md-4">
-    <div class="card text-center h-100"
-         style="border-top: 4px solid #13294B;">
-        <div class="card-body">
-            <h5 style="color: #13294B;">
-                Successful Requests
-            </h5>
-            <h3 id="successful-requests">
-                {{ system_performance.successful_requests }}
-            </h3>
-        </div>
-    </div>
-</div>
-
-<!-- Success Rate -->
-<div class="col-md-4">
-    <div class="card text-center h-100"
-         style="border-top: 4px solid #13294B;">
-        <div class="card-body">
-            <h5 style="color: #13294B;">
-                Success Rate
-            </h5>
-            <h3 id="success-rate">
-                {{ system_performance.success_rate }}%
-            </h3>
-        </div>
-    </div>
-</div>
-    </div>
-</div>
-<!-- End System Performance Widget -->
-
-=======
-
->>>>>>> origin/main
     <script>
-
-async function updatePerformanceStats() {
-    try {
-        const response = await fetch("{% url 'activity_performance_stats' %}");
-        const stats = await response.json();
-
-        if (!response.ok) {
-            console.error("Could not retrieve performance statistics.");
-            return;
-        }
-
-        document.getElementById("average-response").textContent =
-            stats.average_response !== null ? stats.average_response + " ms" : "--";
-
-        document.getElementById("fastest-response").textContent =
-            stats.fastest_response !== null ? stats.fastest_response + " ms" : "--";
-
-        document.getElementById("slowest-response").textContent =
-            stats.slowest_response !== null ? stats.slowest_response + " ms" : "--";
-
-        document.getElementById("total-requests").textContent =
-            stats.total_requests;
-
-        document.getElementById("successful-requests").textContent =
-            stats.successful_requests;
-
-        document.getElementById("success-rate").textContent =
-            stats.success_rate + "%";
-
-    } catch (error) {
-        console.error("Performance update failed:", error);
-    }
-}
-
-document.getElementById("search").addEventListener("click", async () => {
+        document.getElementById("rec-search").addEventListener("click", async () => {
   const status = document.getElementById("status");
   const list = document.getElementById("results");
   list.innerHTML = "";
@@ -256,19 +286,20 @@ document.getElementById("search").addEventListener("click", async () => {
   try {
     const resp = await fetch(`{% url 'recommend_activity' %}?${params}`);
     const data = await resp.json();
+    // show our own message instead of a scary API 404
     if (!resp.ok) { status.textContent = data.error; return; }
-await updatePerformanceStats();
+
     const a = data.analytics;
+    // inform user of the 0 to 1.0 price system
     status.textContent = data.suggestions.length
       ? `${data.suggestions.length} suggestions | ${a.free_count} free | avg price score ${a.avg_price} (out of 1.0)`
-      : "No matches. Try fewer people or a different type.";             <!-- inform of 0 to 1.0 price system -->
-            <!-- send this message instead of scary api error 404 -->
+      : "No matches. Try fewer people or a different type.";
 
     data.suggestions.forEach(s => {
       const li = document.createElement("li");
+      // already_in_our_app comes from checking the db
       li.textContent = `${s.activity} (${s.cost}, ${s.participants} ppl)` +
                        (s.already_in_our_app ? " - already in our app" : "");
-                        <!-- check with db -->
       list.appendChild(li);
     });
   } catch (e) {
@@ -276,4 +307,10 @@ await updatePerformanceStats();
   }
 });
 </script>
+
+
+
+
+
+
 {% endblock %}
