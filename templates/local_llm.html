@@ -6,77 +6,294 @@
 
 {% block content %}
 
-    <style>
-        .fx-aurora {
-        --ink-2: #5E5DF0;
-        --ink-3: #E05DB5;
-        font: 600 30px/1.3 "JetBrains Mono", monospace;
-        letter-spacing: .06em;
-        text-align: center;
-        padding-bottom: 60px;
-        background: linear-gradient(115deg, var(--ink-2), var(--ink-3), var(--ink-2), var(--ink-3), var(--ink-2)) 0 0 / 300% 100%;
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        animation: fx-aurora 7s linear infinite;
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-        }
-    @keyframes fx-aurora {
-        0%   { background-position: 0% 50%;   filter: hue-rotate(0deg); }
-        100% { background-position: 150% 50%; filter: hue-rotate(360deg); }
-    }
-
-    .description {
-        font-size: large;
-        text-align: center;
-        font-weight: bold;
-    }
-
-    </style>
-
-    <div class="fx-aurora">
-        <h2>Local AI Activity Suggestions</h2>
-    </div>
-
-    <div class="description">
-         <p>
-            Describe what kind of activity you would like to do this weekend.
-        </p>
-    </div>
+<style>
+  .ai-page {
+    --ink-1: #1f2140;
+    --ink-2: #5E5DF0;
+    --ink-3: #E05DB5;
+    --muted: #6b6f8a;
+    --surface: #ffffff;
+    --border: #e6e6f2;
+    --soft: #f6f5ff;
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--ink-1);
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 16px 64px;
+  }
 
 
-  <form method="POST" class="card p-4 shadow-sm">
+  .ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--soft);
+    border: 1px solid var(--border);
+    color: var(--ink-2);
+    font: 600 12px/1 "JetBrains Mono", monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .ai-badge .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 0 4px rgba(34,197,94,.18);
+  }
+
+  .ai-header { text-align: center; margin-bottom: 32px; }
+
+  .fx-aurora {
+    font: 600 clamp(24px, 4.5vw, 34px)/1.25 "JetBrains Mono", monospace;
+    letter-spacing: .04em;
+    margin: 18px 0 12px;
+    background: linear-gradient(115deg, var(--ink-2), var(--ink-3), var(--ink-2), var(--ink-3), var(--ink-2)) 0 0 / 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: fx-aurora 7s linear infinite;
+  }
+  @keyframes fx-aurora {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 150% 50%; }
+  }
+
+  .description {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  /* ---------- Cards ---------- */
+  .ai-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 1px 2px rgba(31,33,64,.04), 0 12px 32px -12px rgba(94,93,240,.18);
+  }
+
+  /* Form */
+  .ai-card label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .ai-card textarea,
+  .ai-card input[type="text"] {
+    width: 100%;
+    min-height: 130px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: #fcfcff;
+    font: 400 1rem/1.5 "Inter", system-ui, sans-serif;
+    color: var(--ink-1);
+    resize: vertical;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .ai-card input[type="text"] { min-height: 0; }
+  .ai-card textarea:focus,
+  .ai-card input[type="text"]:focus {
+    outline: none;
+    border-color: var(--ink-2);
+    box-shadow: 0 0 0 4px rgba(94,93,240,.15);
+  }
+  .ai-card .errorlist {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+    color: #d6336c;
+    font-size: .9rem;
+  }
+
+  /* Example prompt chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 22px; }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--soft);
+    color: var(--ink-1);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: .875rem;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .chip:hover { background: #ecebff; border-color: #cfcff8; }
+
+  /* Button */
+  .btn-ai {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 13px 20px;
+    border: 0;
+    border-radius: 12px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 1rem;
+    background: linear-gradient(115deg, var(--ink-2), var(--ink-3));
+    box-shadow: 0 8px 20px -8px rgba(94,93,240,.6);
+    transition: transform .12s, box-shadow .12s, opacity .12s;
+  }
+  .btn-ai:hover { transform: translateY(-1px); box-shadow: 0 12px 24px -8px rgba(94,93,240,.7); }
+  .btn-ai:disabled { opacity: .75; cursor: progress; transform: none; }
+  .btn-ai .spinner {
+    display: none;
+    width: 16px; height: 16px;
+    border: 2px solid rgba(255,255,255,.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+  }
+  .btn-ai.loading .spinner { display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Error */
+  .ai-error {
+    margin-top: 20px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: #fff1f4;
+    border: 1px solid #ffd0db;
+    color: #b0244f;
+  }
+
+  /* Result */
+  .ai-result { margin-top: 24px; position: relative; overflow: hidden; }
+  .ai-result::before {
+    content: "";
+    position: absolute; inset: 0 0 auto 0; height: 4px;
+    background: linear-gradient(90deg, var(--ink-2), var(--ink-3));
+  }
+  .ai-result h4 {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .ai-result h4 .icon {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 10px;
+    background: var(--soft);
+    color: var(--ink-2);
+    font-size: 16px;
+  }
+  .ai-result .response p { line-height: 1.65; margin-bottom: .9em; }
+
+  .sources {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--border);
+  }
+  .sources h5 {
+    font: 600 12px/1 "JetBrains Mono", monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .sources ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .sources li {
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: var(--soft);
+    border: 1px solid var(--border);
+    font-size: .875rem;
+  }
+  .sources li code {
+    font-family: "JetBrains Mono", monospace;
+    font-size: .75rem;
+    color: var(--muted);
+    margin-left: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fx-aurora, .btn-ai .spinner { animation: none; }
+  }
+</style>
+
+<div class="ai-page">
+
+  <header class="ai-header">
+    <h2 class="fx-aurora">Local AI Activity Suggestions</h2>
+    <p class="description">
+      Describe what kind of activity you would like to do this weekend.
+    </p>
+  </header>
+
+  <form method="POST" class="ai-card" id="ai-form">
     {% csrf_token %}
 
-    <div class="mb-3">
-      {{ form.prompt.label_tag }}
-      {{ form.prompt }}
-      {{ form.prompt.errors }}
+    {{ form.prompt.label_tag }}
+    {{ form.prompt }}
+    {{ form.prompt.errors }}
+
+    <div class="chips">
+      <button type="button" class="chip">Something outdoors and low-cost</button>
+      <button type="button" class="chip">A rainy-day plan with friends</button>
+      <button type="button" class="chip">Try a new hobby</button>
     </div>
 
-    <button type="submit" class="btn btn-primary">
-      Generate Suggestion
+    <button type="submit" class="btn-ai" id="ai-submit">
+      <span class="spinner" aria-hidden="true"></span>
+      <span class="label">Generate Suggestion</span>
     </button>
   </form>
 
   {% if error %}
-    <div class="alert alert-danger mt-4" role="alert">
+    <div class="ai-error" role="alert">
       {{ error }}
     </div>
   {% endif %}
 
   {% if response_text %}
-    <div class="card mt-4 p-4 shadow-sm">
-      <h4>AI Recommendation</h4>
-      {{ response_text|linebreaks }}
-      <h5>Retrieved activity guides</h5>
-      <ul>
-        {% for source in sources %}
-          <li>{{ source.topic_label }} ({{ source.chunk_id }})</li>
-        {% endfor %}
-      </ul>
+    <div class="ai-card ai-result">
+      <h4><span class="icon">✦</span>AI Recommendation</h4>
+      <div class="response">
+        {{ response_text|linebreaks }}
+      </div>
+
+      {% if sources %}
+        <div class="sources">
+          <h5>Retrieved activity guides</h5>
+          <ul>
+            {% for source in sources %}
+              <li>{{ source.topic_label }}<code>{{ source.chunk_id }}</code></li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
     </div>
   {% endif %}
 
 </div>
+
+<script>
+  (function () {
+    const form = document.getElementById("ai-form");
+    const btn = document.getElementById("ai-submit");
+    const field = form.querySelector("textarea, input[type='text']");
+
+    form.querySelectorAll(".chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        if (field) { field.value = chip.textContent; field.focus(); }
+      });
+    });
+
+    form.addEventListener("submit", function () {
+      btn.classList.add("loading");
+      btn.disabled = true;
+      btn.querySelector(".label").textContent = "Thinking…";
+    });
+  })();
+</script>
+
 {% endblock %}
