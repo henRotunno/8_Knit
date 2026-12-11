@@ -19,10 +19,15 @@ class User(models.Model):
         null=True, blank=True, related_name="knit_user",
     )
 
+from .moderation import validate_not_nsfw
 
 class Profile(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
-    profile_picture = models.ImageField(upload_to="pfps/", blank=True, null=True)
+    profile_picture = models.ImageField(
+        upload_to="pfps/", blank=True, null=True,
+        validators=[validate_not_nsfw],
+    )
+
     age = models.PositiveIntegerField(blank=True, null=True)
     location = models.CharField(max_length=100, blank=True)
     outward_message = models.CharField(max_length=70, blank=True)
